@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ball Drop AR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="video-container">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="edge-canvas"></canvas>
+      <canvas id="game-canvas"></canvas>
+      <div id="mode-badge">마우스 모드</div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-camera">카메라 켜기</button>
+      <button id="btn-hands">✋ 손 감지</button>
+      <button id="btn-add">+ 공 추가</button>
+      <button id="btn-clear">초기화</button>
+
+      <label>
+        장애물 크기
+        <input type="range" id="obstacle-size" min="20" max="120" value="40" />
+        <span id="obstacle-size-val">40</span>
+      </label>
+
+      <label>
+        엣지 감도
+        <input type="range" id="edge-threshold" min="10" max="100" value="30" />
+        <span id="edge-threshold-val">30</span>
+      </label>
+
+      <label>
+        <input type="checkbox" id="show-edges" checked />
+        엣지 시각화
+      </label>
+
+      <span id="ball-count">공: 0개</span>
+    </div>
+  </div>
+
+  <!-- MediaPipe Hands -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <script src="physics.js"></script>
+  <script src="edge.js"></script>
+  <script src="camera.js"></script>
+  <script src="hands.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
